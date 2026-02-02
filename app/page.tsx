@@ -1,20 +1,30 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, FormEvent, CSSProperties } from 'react';
 import styles from './page.module.css';
+
+interface Answer {
+  question: string;
+  answer: string;
+}
+
+interface Feedback {
+  text: string;
+  id: number;
+}
 
 export default function Home() {
   const [step, setStep] = useState('name'); // name, quiz, proposal, success
   const [name, setName] = useState('');
   const [quizIndex, setQuizIndex] = useState(0);
-  const [answers, setAnswers] = useState([]);
+  const [answers, setAnswers] = useState<Answer[]>([]);
 
   // No Button State
-  const [noBtnStyle, setNoBtnStyle] = useState({});
+  const [noBtnStyle, setNoBtnStyle] = useState<CSSProperties>({});
   const [noBtnText, setNoBtnText] = useState('لا');
 
   // Feedback State
-  const [feedback, setFeedback] = useState(null); // { text: "❤️", id: 1 }
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
 
   // Tunisian dialect for "No" button hover
   const noBtnHoverTexts = ["متأكدة؟", "فكر مليح!", "يا بنتي لا!", "حرام عليك 😢", "اضغطي نعم!", "بليززز", "💔", "شبيك هكا؟", "فرصة لا تعاد!"];
@@ -42,7 +52,7 @@ export default function Home() {
     }
   ];
 
-  const showFeedback = (text) => {
+  const showFeedback = (text: string) => {
     const id = Date.now();
     setFeedback({ text, id });
     setTimeout(() => {
@@ -50,7 +60,7 @@ export default function Home() {
     }, 1500);
   };
 
-  const handleNameSubmit = (e) => {
+  const handleNameSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (name.trim()) {
       showFeedback(`أهلا بيك يا ${name}! ✨`);
@@ -58,7 +68,7 @@ export default function Home() {
     }
   };
 
-  const handleQuizAnswer = (option) => {
+  const handleQuizAnswer = (option: string) => {
     const newAnswers = [...answers, { question: questions[quizIndex].question, answer: option }];
     setAnswers(newAnswers);
 
